@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEURO-PATH Project</title>
+
+    <style>
+
+        :root{
+            --primary:#ff6b6b;
+            --secondary:#6c5ce7;
+            --accent:#ffe66d;
+            --light:#ffffff;
+            --dark:#2d3436;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height:100vh;
+            overflow-x:hidden;
+
+            background:linear-gradient(-45deg,#6c5ce7,#ff6b6b,#00cec9,#fdcb6e);
+            background-size:400% 400%;
+            animation:bgMove 10s ease infinite;
+
+            color:white;
+
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+
+            position:relative;
+        }
+
+        @keyframes bgMove{
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+
+        /* Bubble */
+        .bubble{
+            position:absolute;
+            bottom:-100px;
+            border-radius:50%;
+            background:rgba(255,255,255,0.15);
+            animation:bubbleUp linear infinite;
+            z-index:-1;
+        }
+
+        @keyframes bubbleUp{
+            from{transform:translateY(0);}
+            to{transform:translateY(-120vh);}
+        }
+
+        /* Otak */
+        .brain-container{
+            margin-top:40px;
+            font-size:100px;
+            animation:brainDance 2s infinite ease-in-out;
+            filter:drop-shadow(0 0 15px rgba(255,255,255,0.7));
+        }
+
+        @keyframes brainDance{
+            0%,100%{transform:translateY(0px) rotate(0deg);}
+            25%{transform:translateY(-15px) rotate(-8deg);}
+            50%{transform:translateY(-25px) rotate(8deg);}
+            75%{transform:translateY(-10px) rotate(-5deg);}
+        }
+
+        h1{
+            margin-top:10px;
+            font-size:50px;
+            letter-spacing:5px;
+            color:var(--accent);
+            text-shadow:0 0 15px rgba(255,255,255,0.5);
+        }
+
+        .subtitle{
+            margin-top:10px;
+            margin-bottom:30px;
+            font-style:italic;
+            opacity:0.9;
+        }
+
+        /* Tombol */
+        .nav-buttons{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:20px;
+            width:90%;
+            max-width:600px;
+        }
+
+        button{
+            padding:18px;
+            border:none;
+            border-radius:20px;
+            background:rgba(255,255,255,0.2);
+            backdrop-filter:blur(10px);
+            color:white;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+            box-shadow:0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        button:hover{
+            transform:translateY(-5px) scale(1.08);
+            background:white;
+            color:var(--secondary);
+        }
+
+        /* Konten */
+        #content-display{
+            margin-top:35px;
+            width:85%;
+            max-width:700px;
+            min-height:220px;
+            background:rgba(255,255,255,0.15);
+            backdrop-filter:blur(12px);
+            border-radius:25px;
+            padding:30px;
+            display:none;
+            line-height:1.8;
+            border-left:6px solid var(--accent);
+        }
+
+        .show{
+            display:block !important;
+            animation:fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0;transform:translateY(20px);}
+            to{opacity:1;transform:translateY(0);}
+        }
+
+        #content-title{
+            color:var(--accent);
+            margin-bottom:15px;
+            font-size:28px;
+        }
+
+        footer{
+            margin-top:auto;
+            padding:20px;
+            font-size:13px;
+            opacity:0.8;
+        }
+
+        /* VIDEO */
+        iframe{
+            width:100%;
+            height:250px;
+            border-radius:15px;
+            margin-top:10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Bubble -->
+    <div class="bubble" style="width:60px;height:60px;left:10%;animation-duration:10s;"></div>
+    <div class="bubble" style="width:40px;height:40px;left:30%;animation-duration:14s;"></div>
+    <div class="bubble" style="width:90px;height:90px;left:70%;animation-duration:18s;"></div>
+    <div class="bubble" style="width:50px;height:50px;left:85%;animation-duration:12s;"></div>
+
+    <!-- Otak -->
+    <div class="brain-container">🧠</div>
+
+    <h1>NEURO-PATH</h1>
+    <p class="subtitle">🚀 Rewiring Our Brain Pathways Adaptation Through Practice 🚀</p>
+
+    <!-- NAV BUTTON -->
+    <div class="nav-buttons">
+
+        <button onclick="showContent('fact')">💡 Neuro-Fact</button>
+        <button  onclick="showContent('about')">🔍 Tentang Produk</button> 
+        <button onclick="showContent('play')">🎮 Cara Bermain</button>
+        <button onclick="showContent('quran')">📖 Integrasi Quran</button>
+
+        <!-- TAMBAHAN BARU -->
+        <button onclick="showContent('doc')">📁 Dokumentasi</button>
+
+    </div>
+
+    <!-- CONTENT BOX -->
+    <div id="content-display">
+        <h2 id="content-title"></h2>
+        <div id="content-text"></div>
+    </div>
+
+    <footer>
+        🌟 © 2026 Spectra Spemduta - Proyek Kelulusan 🌟
+    </footer>
+
+    <script>
+
+        const data = {
+
+            fact:{
+                title:"🧠 Fun Fact: Neuroplastisitas",
+                text:"Otak manusia punya 86 miliar neuron dan bisa berubah terus setiap hari. Dan otak manusia dapat mengubah struktur dan koneksinya sendiri berdasarkan pengalaman dan kebiasaan. Kemampuan ini disebut neuroplasticity. Mencoba hal baru dan keluar dari rutinitas dapat membantu menjaga otak tetap adaptif dan aktif."
+            },
+
+            about:{
+                title:"🚀 NEURO-PATH",
+                    text:"NEURO-PATH adalah media pembelajaran interaktif yang membantu memahami bagaimana otak manusia dapat berkembang dan beradaptasi melalui proses belajar serta pengalaman sehari-hari. NEURO-PATH Brain Maze merupakan alat peraga interaktif berbentuk permainan labirin analog yang dirancang untuk memvisualisasikan cara kerja otak manusia. Melalui permainan ini, pengguna dapat memahami bahwa otak memiliki sifat elastis (neuroplasticity), yaitu kemampuan untuk berubah, menyesuaikan diri, dan terus berkembang seiring latihan serta pengalaman."
+            },
+
+            play:{
+                title:"🎮 Cara Bermain",
+                text:"Pertama-tama Gunakan maze untuk memahami jalur saraf. Kedua, letakkan bola di titik START. Ketiga, amati jalur labirin terlebih dahulu. Keempat, gerakkan bola dengan memiringkan atau mengendalikan papan secara perlahan. Kelima, Hindari bola keluar jalur atau masuk jebakan. Terakhir, arahkan bola hingga mencapai titik FINISH."
+    
+            },
+
+            quran:{
+                title:"📖 Integrasi Al-Qur'an",
+                text:"QS Ar-Ra’d:11 — 'Allah tidak mengubah keadaan suatu kaum kecuali mereka mengubah diri sendiri...' (QS. Ar-Ra'd: 11). Mengapa berkaitan dengan tema Neuroplastisitas? Secara biologis, otak kita tidak akan membentuk jalur saraf (pathway) baru yang kuat jika kita hanya berdiam diri dan malas belajar. Otak baru akan melakuakan rewiring (membentuk koneksi baru) jika ada koneksi nyata, fokus, dan latihan yang berulang-ulang dari diri kita sendiri. Ayat ini menjadi dasar spiritual bahwa Allah memberikan modal biologis berupa otak yang elstis, namun keputusan untuk 'mengubah' struktur otak tersebut agar lebih cerdas dan terampil ada di tangan usaha kita sendiri."           },
+
+            /* TAMBAHAN DOKUMENTASI */
+            doc:{
+                title:"📁 Dokumentasi NEURO-PATH",
+                text:`
+                    🎥 Video Dokumentasi:<br><br>
+                    <iframe src="https://www.youtube.com/embed/ELpfYCZa87g"></iframe>
+
+                    <br><br>
+
+                    🖼️ Foto Dokumentasi:<br>
+                    <img src="https://via.placeholder.com/600x300.png?text=NEURO-PATH+Project"
+                    style="width:100%;border-radius:15px;margin-top:10px;">
+                `
+            }
+
+        };
+
+        function showContent(key){
+
+            const display = document.getElementById("content-display");
+            const title = document.getElementById("content-title");
+            const text = document.getElementById("content-text");
+
+            title.innerHTML = data[key].title;
+            text.innerHTML = data[key].text;
+
+            display.classList.remove("show");
+            void display.offsetWidth;
+            display.classList.add("show");
+
+        }
+
+    </script>
+
+</body>
+</html>
